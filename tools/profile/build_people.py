@@ -10,7 +10,9 @@ Needs Python 3 and ImageMagick (magick or convert). GitHub avatars are
 downloaded, so run it with network access:
 
     python3 tools/profile/build_people.py
+    python3 tools/profile/build_people.py --layout groups --readme profile/README-groups.md
 """
+import argparse
 import base64
 import html
 import re
@@ -27,11 +29,20 @@ README = PROFILE / "README.md"
 CARDS = PROFILE / "assets" / "people" / "cards"
 PEOPLE = Path(__file__).resolve().with_name("people.tsv")
 
-GROUPS = [("current", "Current"), ("prof", "Professors"), ("past", "Past")]
+# Each layout is a list of rows: (label, segments). Segments of one row are
+# separated by a vertical bar. "scale" shrinks the cards so long rows fit.
+LAYOUTS = {
+    # Current (developers | mechanical), Professors, Past
+    "groups": dict(scale=1.0, sep="\n", rows=[
+        ("Current", ["current", "tech"]), ("Professors", ["prof"]), ("Past", ["past"])]),
+    # Current members (developers | mechanical | professors), Former members
+    "members": dict(scale=0.9, sep="", rows=[
+        ("Current members", ["current", "tech", "prof"]), ("Former members", ["past"])]),
+}
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 LINK = "#2f81f7"   # readable on both GitHub themes
 MUTED = "#8b949e"
-W, H, R = 88, 100, 30
+W, H, R = 78, 100, 30
 
 
 def slug(name):
@@ -104,14 +115,21 @@ DIVIDER = (f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="{H}" vie
            f'<rect x="9" y="10" width="2" height="76" rx="1" fill="{MUTED}" fill-opacity="0.6"/></svg>\n')
 
 
-def card_html(person):
-    img = (f'<img src="assets/people/cards/{slug(person["name"])}.svg" width="{W}" height="{H}" '
-           f'alt="{html.escape(person["name"])}">')
+def card_html(person, scale):
+    img = (f'<img src="assets/people/cards/{slug(person["name"])}.svg" '
+           f'width="{round(W * scale)}" height="{round(H * scale)}" alt="{html.escape(person["name"])}">')
     href = f"https://github.com/{person['github']}" if person["github"] else person["link"]
     return f'<a href="{href}">{img}</a>' if href else img
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--layout", choices=sorted(LAYOUTS), default="members")
+    parser.add_argument("--readme", type=Path, default=README, help="README to update (default: profile/README.md)")
+    args = parser.parse_args()
+    layout = LAYOUTS[args.layout]
+    readme_path = args.readme.resolve()
+
     tool = imagemagick()
     people = read_people()
     CARDS.mkdir(parents=True, exist_ok=True)
@@ -127,27 +145,30 @@ def main():
             stale.unlink()
             print("removed", stale.relative_to(ROOT))
 
-    def row(group):
-        members = [p for p in people if p["group"] == group]
-        if group in ("prof", "past"):
-            members.sort(key=lambda p: p["name"].casefold())
-        return [card_html(p) for p in members]
+    scale = layout["scale"]
 
+    def segment(group):
+        members = [p for p in people if p["group"] == group]
+        if group == "past":
+            members.sort(key=lambda p: p["name"].casefold())
+        return [card_html(p, scale) for p in members]
+
+    divider = (f'<img src="assets/people/cards/_divider.svg" '
+               f'width="{round(20 * scale)}" height="{round(H * scale)}" alt="">')
     blocks = []
-    for group, label in GROUPS:
-        cards = row(group)
-        if group == "current":
-            divider = f'<img src="assets/people/cards/_divider.svg" width="20" height="{H}" alt="">'
-            cards += [divider] + row("tech")
-        blocks.append(f"<p>\n<b>{label}</b><br>\n" + "\n".join(cards) + "\n</p>")
+    for label, groups in layout["rows"]:
+        cards = []
+        for i, group in enumerate(groups):
+            cards += ([divider] if i else []) + segment(group)
+        blocks.append(f"<p>\n<b>{label}</b><br>\n" + layout["sep"].join(cards) + "\n</p>")
     section = "<!-- people:start -->\n" + "\n\n".join(blocks) + "\n<!-- people:end -->"
 
-    readme = README.read_text(encoding="utf-8")
+    readme = readme_path.read_text(encoding="utf-8")
     updated, n = re.subn(r"<!-- people:start -->.*?<!-- people:end -->", lambda m: section, readme, flags=re.S)
     if n != 1:
-        sys.exit("README.md needs exactly one <!-- people:start --> ... <!-- people:end --> block")
-    README.write_text(updated, encoding="utf-8")
-    print("updated", README.relative_to(ROOT))
+        sys.exit(f"{readme_path.name} needs exactly one <!-- people:start --> ... <!-- people:end --> block")
+    readme_path.write_text(updated, encoding="utf-8")
+    print("updated", readme_path)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # People on the organization profile (profile/README.md).
 # Columns, tab-separated: group, name, github, photo, link
 #   group   current | tech | prof | past
-#           current and tech keep the order below; prof and past are sorted by name.
+#           current, tech and prof keep the order below; past is sorted by name.
 #   github  GitHub username; the card links to the profile and uses its avatar.
 #   photo   optional; a photo under profile/ used instead of the GitHub avatar.
 #   link    optional; where the card links when there is no GitHub username.
@@ -10,15 +10,15 @@ current	Ravi Regalo	rayvo50
 current	João Liberato	liberat0oo
 current	André Carvalho	andrejcarvalho
 current	Gorka Monteiro	uuooffjjkkaa-new
+current	Anton Tolstonogov	bioniwulf
 tech	Manuel Rufino	mcrufino	assets/people/manuel-rufino.jpg
 tech	Luís Sebastião	lsebastiao	assets/people/luis-sebastiao.jpg
-prof	António Pascoal		assets/people/antonio-pascoal.jpg	https://isr.tecnico.ulisboa.pt/author/antoniomanueldossantos/
-prof	Bruno Guerreiro	brunojnguerreiro
-prof	David Cabecinhas	dcabecinhas
-prof	Pedro Batista	pbatista-ist	assets/people/pedro-batista.jpg
 prof	Rita Cunha		assets/people/rita-cunha.jpg	https://isr.tecnico.ulisboa.pt/author/ritamariamendesdealmeidacorreiada/
+prof	António Pascoal		assets/people/antonio-pascoal.jpg	https://isr.tecnico.ulisboa.pt/author/antoniomanueldossantos/
+prof	David Cabecinhas	dcabecinhas
+prof	Bruno Guerreiro	brunojnguerreiro
+prof	Pedro Batista	pbatista-ist	assets/people/pedro-batista.jpg
 past	André Potes	andrepotes
-past	Daniel Rosa	dgd-rosa
 past	David Souto	d-souto
 past	Eduardo Cunha	ecunhado
 past	Francisco Branco	franciscobranco
@@ -26,8 +26,8 @@ past	Francisco Rego	ffcrego87	assets/people/francisco-rego.jpg
 past	Hung Nguyen	hungrepo
 past	João Cruz	JPM-daCruz
 past	João Lehodey	joaolehodey
-past	João Pinto	jschpinto	assets/people/joao-pinto.jpg
 past	João Quintas	jquintas
 past	Jorge Ribeiro
 past	Marcelo Jacinto	MarceloJacinto
-past	Miguel Bettencourt	miguelbettencourt
+past	João Botelho
+past	Bruno Cardeira
