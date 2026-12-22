@@ -30,8 +30,9 @@ CARDS = PROFILE / "assets" / "people" / "cards"
 PEOPLE = Path(__file__).resolve().with_name("people.tsv")
 
 # Each layout is a list of rows: (label, segments). Segments of one row are
-# separated by a vertical bar. "scale" is the card size; with "fit", the cards
-# shrink further when needed so the widest row stays on one line.
+# separated by a vertical bar. "scale" is the card size; with "fit", each row
+# gets its own size, shrunk as needed so the row stays on one line: a long row
+# (Former members) ends up with smaller cards than a short one.
 LAYOUTS = {
     # Current (developers | mechanical), Professors, Past
     "groups": dict(scale=1.0, sep="\n", rows=[
@@ -154,28 +155,34 @@ def main():
             stale.unlink()
             print("removed", stale.relative_to(ROOT))
 
-    scale = layout["scale"]
-    if layout.get("fit"):
-        def row_width(groups, s):
-            n = sum(1 for p in people if p["group"] in groups)
-            return n * round(W * s) + (len(groups) - 1) * round(DIVIDER_W * s)
-        while scale > 0.5 and max(row_width(g, scale) for _, g in layout["rows"]) > FIT_WIDTH:
-            scale = round(scale - 0.01, 2)
-        print(f"card scale {scale}")
+    def row_width(groups, s):
+        n = sum(1 for p in people if p["group"] in groups)
+        return n * round(W * s) + (len(groups) - 1) * round(DIVIDER_W * s)
 
-    def segment(group):
+    def row_scale(groups):
+        s = layout["scale"]
+        if layout.get("fit"):
+            while s > 0.5 and row_width(groups, s) > FIT_WIDTH:
+                s = round(s - 0.01, 2)
+        return s
+
+    def segment(group, scale):
         members = [p for p in people if p["group"] == group]
         if group == "past":
             members.sort(key=lambda p: sort_key(p["name"]))
         return [card_html(p, scale) for p in members]
 
-    divider = (f'<img src="assets/people/cards/_divider.svg" '
-               f'width="{round(DIVIDER_W * scale)}" height="{round(H * scale)}" alt="">')
+    def divider(scale):
+        return (f'<img src="assets/people/cards/_divider.svg" '
+                f'width="{round(DIVIDER_W * scale)}" height="{round(H * scale)}" alt="">')
+
     blocks = []
     for label, groups in layout["rows"]:
+        scale = row_scale(groups)
+        print(f"{label}: card scale {scale}")
         cards = []
         for i, group in enumerate(groups):
-            cards += ([divider] if i else []) + segment(group)
+            cards += ([divider(scale)] if i else []) + segment(group, scale)
         blocks.append(f"<p>\n<b>{label}</b><br>\n" + layout["sep"].join(cards) + "\n</p>")
     section = "<!-- people:start -->\n" + "\n\n".join(blocks) + "\n<!-- people:end -->"
 

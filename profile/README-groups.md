@@ -49,6 +49,7 @@ them. This organization hosts the software that runs our vehicles.
 <a href="https://github.com/ecunhado"><img src="assets/people/cards/eduardo-cunha.svg" width="72" height="100" alt="Eduardo Cunha"></a>
 <a href="https://github.com/franciscobranco"><img src="assets/people/cards/francisco-branco.svg" width="72" height="100" alt="Francisco Branco"></a>
 <a href="https://github.com/ffcrego87"><img src="assets/people/cards/francisco-rego.svg" width="72" height="100" alt="Francisco Rego"></a>
+<img src="assets/people/cards/henrique-silva.svg" width="72" height="100" alt="Henrique Silva">
 <a href="https://github.com/hungrepo"><img src="assets/people/cards/hung-nguyen.svg" width="72" height="100" alt="Hung Nguyen"></a>
 <img src="assets/people/cards/joao-botelho.svg" width="72" height="100" alt="João Botelho">
 <a href="https://github.com/JPM-daCruz"><img src="assets/people/cards/joao-cruz.svg" width="72" height="100" alt="João Cruz"></a>
@@ -56,5 +57,6 @@ them. This organization hosts the software that runs our vehicles.
 <a href="https://github.com/jquintas"><img src="assets/people/cards/joao-quintas.svg" width="72" height="100" alt="João Quintas"></a>
 <img src="assets/people/cards/jorge-ribeiro.svg" width="72" height="100" alt="Jorge Ribeiro">
 <a href="https://github.com/MarceloJacinto"><img src="assets/people/cards/marcelo-jacinto.svg" width="72" height="100" alt="Marcelo Jacinto"></a>
+<img src="assets/people/cards/miguel-ribeiro.svg" width="72" height="100" alt="Miguel Ribeiro">
 </p>
 <!-- people:end -->
