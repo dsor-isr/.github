@@ -40,7 +40,7 @@ LAYOUTS = {
     "members": dict(scale=0.9, fit=True, sep="", rows=[
         ("Current members", ["current", "tech", "prof"]), ("Former members", ["past"])]),
 }
-FIT_WIDTH = 900    # px; the org page shows the README about 920 px wide
+FIT_WIDTH = 830    # px; the org page README content is ~845 px wide (895 px box)
 DIVIDER_W = 12
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 LINK = "#2f81f7"   # readable on both GitHub themes
