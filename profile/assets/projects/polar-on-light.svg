@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="385" height="330" viewBox="0 0 385 330" role="img" aria-labelledby="title desc">
+  <title id="title">POLAR polar bear symbol</title>
+  <desc id="desc">Minimal geometric polar bear symbol, white with neutral gray cheek facets; transparent background.</desc>
+  <g id="polar-bear">
+  <path id="bear-silhouette" d="M 156,304 L 168,316 L 173,317 L 217,316 L 228,305 L 193,293 Z M 10,48 L 30,103 L 33,52 L 48,34 L 92,52 L 49,87 L 37,116 L 20,170 L 118,268 L 128,274 L 148,296 L 185,283 L 185,273 L 165,265 L 154,247 L 161,233 L 166,231 L 220,231 L 226,234 L 231,245 L 219,265 L 199,274 L 199,282 L 237,296 L 259,272 L 274,261 L 364,170 L 336,88 L 292,53 L 295,50 L 335,34 L 350,51 L 354,104 L 373,48 L 342,7 L 308,7 L 260,30 L 193,19 L 124,30 L 76,7 L 42,7 Z M 289,123 L 263,158 L 247,165 L 244,201 L 226,153 Z M 95,123 L 158,153 L 141,201 L 138,165 L 122,158 Z" fill="#1F2328" fill-rule="evenodd"/>
+  <path id="left-facet" d="M 21,171 L 57,171 L 93,190 L 130,276 L 118,268 Z" fill="#858585"/>
+  <path id="right-facet" d="M 363,171 L 327,171 L 292,189 L 254,277 L 278,257 Z" fill="#858585"/>
+</g>
+</svg>

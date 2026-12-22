@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40">
+  <title>BlueROV2</title>
+  <g stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- side frames, seen from the front -->
+    <path d="M9 13 L15 13 L18 35 L13 35 Z" fill="#2b2f36"/>
+    <path d="M55 13 L49 13 L46 35 L51 35 Z" fill="#2b2f36"/>
+    <!-- bottom plate -->
+    <rect x="13" y="33" width="38" height="3" rx="1" fill="#2b2f36"/>
+    <!-- battery tube end -->
+    <circle cx="32" cy="27" r="5" fill="#cbd5e1"/>
+    <!-- horizontal thrusters -->
+    <circle cx="22" cy="24" r="4.2" fill="#1e293b"/>
+    <circle cx="42" cy="24" r="4.2" fill="#1e293b"/>
+    <!-- buoyancy floats -->
+    <rect x="12" y="5" width="11" height="8" rx="1.5" fill="#7dd3fc"/>
+    <rect x="41" y="5" width="11" height="8" rx="1.5" fill="#7dd3fc"/>
+    <!-- top plate with flared wings -->
+    <path d="M3 12 L61 12 L61 14 Q61 15.5 59.5 15.5 L4.5 15.5 Q3 15.5 3 14 Z" fill="#2b2f36"/>
+    <!-- front dome -->
+    <circle cx="32" cy="11" r="7.5" fill="#f1f5f9"/>
+  </g>
+  <!-- propellers and camera -->
+  <circle cx="22" cy="24" r="2" fill="#38bdf8"/>
+  <circle cx="42" cy="24" r="2" fill="#38bdf8"/>
+  <circle cx="32" cy="11" r="2.4" fill="#1e293b"/>
+  <circle cx="29.5" cy="8.3" r="1.2" fill="#ffffff"/>
+</svg>

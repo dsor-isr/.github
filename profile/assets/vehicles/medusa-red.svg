@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40">
+  <title>Medusa (mred)</title>
+  <g stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- GNSS mast, towards the stern -->
+    <line x1="21" y1="13" x2="21" y2="5" stroke-width="1.6"/>
+    <ellipse cx="21" cy="4.5" rx="5" ry="2" fill="#e2e8f0"/>
+    <!-- struts between hulls -->
+    <rect x="19" y="20" width="2.5" height="10" fill="#cbd5e1"/>
+    <rect x="42" y="20" width="2.5" height="10" fill="#cbd5e1"/>
+    <!-- thruster -->
+    <circle cx="31" cy="25" r="2.6" fill="#334155"/>
+    <!-- upper hull: pointed tail (left), round nose (right) -->
+    <path d="M14 13 Q7 13 3 17 Q7 21 14 21 Z" fill="#ef4444"/>
+    <path d="M50 13 Q58 13 58 17 Q58 21 50 21 Z" fill="#ef4444"/>
+    <rect x="13" y="13" width="38" height="8" rx="1" fill="#3f4650"/>
+    <!-- lower hull -->
+    <path d="M14 29 Q7 29 3 33 Q7 37 14 37 Z" fill="#ef4444"/>
+    <path d="M50 29 Q58 29 58 33 Q58 37 50 37 Z" fill="#ef4444"/>
+    <rect x="13" y="29" width="38" height="8" rx="1" fill="#3f4650"/>
+  </g>
+  <!-- hull bands -->
+  <g stroke="#94a3b8" stroke-width="1">
+    <line x1="26" y1="13.6" x2="26" y2="20.4"/><line x1="38" y1="13.6" x2="38" y2="20.4"/>
+    <line x1="26" y1="29.6" x2="26" y2="36.4"/><line x1="38" y1="29.6" x2="38" y2="36.4"/>
+  </g>
+</svg>
