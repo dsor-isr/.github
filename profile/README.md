@@ -12,7 +12,7 @@ them. This organization hosts the software that runs our vehicles.
 <b>Projects</b><br>
 <a href="https://github.com/dsor-isr/farol2"><img src="assets/projects/farol.svg" width="26" height="22" align="absmiddle" alt=""> <b>FAROL 2</b></a> · GNC for all our vehicles, on ROS 2<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/polar-on-dark.svg"><img src="assets/projects/polar-on-light.svg" width="26" height="22" align="absmiddle" alt=""></picture> <a href="https://github.com/dsor-isr/polar"><b>POLAR</b></a> · browser-based ground control station<br>
-<img src="assets/projects/blank.svg" width="26" height="22" align="absmiddle" alt=""> <a href="https://github.com/dsor-isr/Farol-Isaac"><b>Farol-Isaac</b></a> · Isaac Sim simulator
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/farol-isaac-on-dark.svg"><img src="assets/projects/farol-isaac-on-light.svg" width="26" height="22" align="absmiddle" alt=""></picture> <a href="https://github.com/dsor-isr/Farol-Isaac"><b>Farol-Isaac</b></a> · Isaac Sim simulator
 
 <br clear="left">
 
