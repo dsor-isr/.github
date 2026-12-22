@@ -1,4 +1,4 @@
-<a href="https://isr.tecnico.ulisboa.pt/projects_cat/dsor/"><img src="assets/banner-dsor.webp" width="100%" alt="DSOR · Dynamical Systems and Ocean Robotics · ISR, Instituto Superior Técnico, Lisboa"></a>
+<a href="https://isr.tecnico.ulisboa.pt/projects_cat/dsor/"><img src="assets/banner-dsor-lab.webp" width="100%" alt="DSOR · Dynamical Systems and Ocean Robotics Lab"></a>
 
 We work on guidance, navigation and control of autonomous surface and underwater
 vehicles, cooperative multi-vehicle missions, and the simulation and tooling around
