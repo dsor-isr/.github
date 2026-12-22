@@ -30,24 +30,33 @@ CARDS = PROFILE / "assets" / "people" / "cards"
 PEOPLE = Path(__file__).resolve().with_name("people.tsv")
 
 # Each layout is a list of rows: (label, segments). Segments of one row are
-# separated by a vertical bar. "scale" shrinks the cards so long rows fit.
+# separated by a vertical bar. "scale" is the card size; with "fit", the cards
+# shrink further when needed so the widest row stays on one line.
 LAYOUTS = {
     # Current (developers | mechanical), Professors, Past
     "groups": dict(scale=1.0, sep="\n", rows=[
         ("Current", ["current", "tech"]), ("Professors", ["prof"]), ("Past", ["past"])]),
     # Current members (developers | mechanical | professors), Former members
-    "members": dict(scale=0.9, sep="", rows=[
+    "members": dict(scale=0.9, fit=True, sep="", rows=[
         ("Current members", ["current", "tech", "prof"]), ("Former members", ["past"])]),
 }
+FIT_WIDTH = 900    # px; the org page shows the README about 920 px wide
+DIVIDER_W = 12
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 LINK = "#2f81f7"   # readable on both GitHub themes
 MUTED = "#8b949e"
-W, H, R = 78, 100, 30
+W, H, R = 72, 100, 30   # W fits the longest name line ("Tolstonogov", ~69 px)
 
 
 def slug(name):
     ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
+
+
+def sort_key(name):
+    """Alphabetical by name, ignoring accents (João sorts as Joao)."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return (plain.casefold(), name)
 
 
 def read_people():
@@ -111,8 +120,8 @@ def card_svg(person, jpeg):
             f'{text}</svg>\n')
 
 
-DIVIDER = (f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="{H}" viewBox="0 0 20 {H}">'
-           f'<rect x="9" y="10" width="2" height="76" rx="1" fill="{MUTED}" fill-opacity="0.6"/></svg>\n')
+DIVIDER = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{DIVIDER_W}" height="{H}" viewBox="0 0 {DIVIDER_W} {H}">'
+           f'<rect x="{DIVIDER_W / 2 - 1}" y="10" width="2" height="76" rx="1" fill="{MUTED}" fill-opacity="0.6"/></svg>\n')
 
 
 def card_html(person, scale):
@@ -146,15 +155,22 @@ def main():
             print("removed", stale.relative_to(ROOT))
 
     scale = layout["scale"]
+    if layout.get("fit"):
+        def row_width(groups, s):
+            n = sum(1 for p in people if p["group"] in groups)
+            return n * round(W * s) + (len(groups) - 1) * round(DIVIDER_W * s)
+        while scale > 0.5 and max(row_width(g, scale) for _, g in layout["rows"]) > FIT_WIDTH:
+            scale = round(scale - 0.01, 2)
+        print(f"card scale {scale}")
 
     def segment(group):
         members = [p for p in people if p["group"] == group]
         if group == "past":
-            members.sort(key=lambda p: p["name"].casefold())
+            members.sort(key=lambda p: sort_key(p["name"]))
         return [card_html(p, scale) for p in members]
 
     divider = (f'<img src="assets/people/cards/_divider.svg" '
-               f'width="{round(20 * scale)}" height="{round(H * scale)}" alt="">')
+               f'width="{round(DIVIDER_W * scale)}" height="{round(H * scale)}" alt="">')
     blocks = []
     for label, groups in layout["rows"]:
         cards = []
