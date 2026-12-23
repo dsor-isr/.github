@@ -11,10 +11,8 @@ them. This organization hosts the software that runs our vehicles.
 
 ### Projects
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cards/farol2-dark.svg"><a href="https://github.com/dsor-isr/farol2"><img src="assets/projects/cards/farol2-light.svg" width="33.33%" alt="FAROL 2"></a></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cards/polar-dark.svg"><a href="https://github.com/dsor-isr/polar"><img src="assets/projects/cards/polar-light.svg" width="33.33%" alt="POLAR"></a></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cards/farol-isaac-dark.svg"><a href="https://github.com/dsor-isr/Farol-Isaac"><img src="assets/projects/cards/farol-isaac-light.svg" width="33.33%" alt="Farol-Isaac"></a></picture>
+<a href="https://github.com/dsor-isr/farol2#gh-light-mode-only"><img src="assets/projects/cards/farol2-light.svg" width="33.33%" alt="FAROL 2"></a><a href="https://github.com/dsor-isr/farol2#gh-dark-mode-only"><img src="assets/projects/cards/farol2-dark.svg" width="33.33%" alt="FAROL 2"></a><a href="https://github.com/dsor-isr/polar#gh-light-mode-only"><img src="assets/projects/cards/polar-light.svg" width="33.33%" alt="POLAR"></a><a href="https://github.com/dsor-isr/polar#gh-dark-mode-only"><img src="assets/projects/cards/polar-dark.svg" width="33.33%" alt="POLAR"></a><a href="https://github.com/dsor-isr/Farol-Isaac#gh-light-mode-only"><img src="assets/projects/cards/farol-isaac-light.svg" width="33.33%" alt="Farol-Isaac"></a><a href="https://github.com/dsor-isr/Farol-Isaac#gh-dark-mode-only"><img src="assets/projects/cards/farol-isaac-dark.svg" width="33.33%" alt="Farol-Isaac"></a>
 <!-- cards:end -->
-
-### People
 
 <!-- people:start -->
 <p>

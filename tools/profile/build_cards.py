@@ -39,9 +39,9 @@ THEMES = {  # GitHub's own colours
 # Surface craft sit with their hull at the waterline, the rest are below it.
 VEHICLES = [
     ("medusa", "Medusa", "Autonomous underwater vehicles", 1.0, [
-        ("medusa-red", 10, 134),      # diving
+        ("medusa-red", 10, 124),      # diving, just under the surface
         ("medusa-black", 78, 103),    # at the surface
-        ("medusa-yellow", 146, 134),  # diving
+        ("medusa-yellow", 146, 146),  # diving deeper
     ]),
     ("bluerov", "BlueROV2", "Fully actuated underwater vehicle", 1.55, [("bluerov", None, 126)]),
     ("delfim", "DELFIM", "Autonomous catamaran", 2.0, [("delfim", None, 56)]),
@@ -179,11 +179,23 @@ def repo_info(repo):
     return {"language": data.get("language") or "", "stars": data.get("stargazers_count", 0)}
 
 
-def picture(src, img_attrs, link=None):
-    img = f'<img src="{src}-light.svg" {img_attrs}>'
-    if link:  # the link goes inside <picture>: GitHub moves the image out of a link around it
-        img = f'<a href="{link}">{img}</a>'
-    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="{src}-dark.svg">{img}</picture>'
+def picture(src, img_attrs):
+    """Image that follows the viewer's GitHub theme."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{src}-dark.svg">'
+            f'<img src="{src}-light.svg" {img_attrs}></picture>')
+
+
+def themed_links(src, img_attrs, link):
+    """Linked image that follows the viewer's GitHub theme.
+
+    <picture> cannot be used here: the browser only switches an <img> that is a
+    direct child of <picture>, so a link in between keeps the light version.
+    Instead there are two links, and github.com hides the one whose address ends
+    in #gh-light-mode-only or #gh-dark-mode-only for the other theme. Viewers
+    that do not know this rule (such as VS Code's preview) show both.
+    """
+    return "".join(f'<a href="{link}#gh-{theme}-mode-only"><img src="{src}-{theme}.svg" {img_attrs}></a>'
+                   for theme in ("light", "dark"))
 
 
 def main():
@@ -206,8 +218,8 @@ def main():
         slug = p[0].lower()
         for theme, c in THEMES.items():
             (out_p / f"{slug}-{theme}.svg").write_text(project_card(p, info, theme, c), encoding="utf-8")
-        projects.append(picture(f"assets/projects/cards/{slug}", f'width="33.33%" alt="{html.escape(p[1])}"',
-                                f"https://github.com/{ORG}/{p[0]}"))
+        projects.append(themed_links(f"assets/projects/cards/{slug}", f'width="33.33%" alt="{html.escape(p[1])}"',
+                                     f"https://github.com/{ORG}/{p[0]}"))
 
     section = ("<!-- cards:start -->\n### Vehicles\n\n" + "".join(vehicles)
                + "\n\n### Projects\n\n" + "".join(projects) + "\n<!-- cards:end -->")
