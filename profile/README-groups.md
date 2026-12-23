@@ -4,17 +4,15 @@ We work on guidance, navigation and control of autonomous surface and underwater
 vehicles, cooperative multi-vehicle missions, and the simulation and tooling around
 them. This organization hosts the software that runs our vehicles.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/vehicles-dark.svg">
-  <img src="assets/vehicles-light.svg" width="484" align="left" alt="Vehicles: Medusa (AUVs), BlueROV2 (fully actuated underwater vehicle), DELFIM (autonomous catamaran), MagicElectric (autonomous surface vehicle)">
-</picture>
+<!-- cards:start -->
+### Vehicles
 
-<b>Projects</b><br>
-<a href="https://github.com/dsor-isr/farol2"><img src="assets/projects/farol.svg" width="26" height="22" align="absmiddle" alt=""> <b>FAROL 2</b></a> · GNC for all our vehicles, on ROS 2<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/polar-on-dark.svg"><img src="assets/projects/polar-on-light.svg" width="26" height="22" align="absmiddle" alt=""></picture> <a href="https://github.com/dsor-isr/polar"><b>POLAR</b></a> · browser-based ground control station<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/farol-isaac-on-dark.svg"><img src="assets/projects/farol-isaac-on-light.svg" width="26" height="22" align="absmiddle" alt=""></picture> <a href="https://github.com/dsor-isr/Farol-Isaac"><b>Farol-Isaac</b></a> · Isaac Sim simulator
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/vehicles/cards/medusa-dark.svg"><img src="assets/vehicles/cards/medusa-light.svg" width="25%" alt="Medusa: Autonomous underwater vehicles"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/vehicles/cards/bluerov-dark.svg"><img src="assets/vehicles/cards/bluerov-light.svg" width="25%" alt="BlueROV2: Fully actuated underwater vehicle"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/vehicles/cards/delfim-dark.svg"><img src="assets/vehicles/cards/delfim-light.svg" width="25%" alt="DELFIM: Autonomous catamaran"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/vehicles/cards/magicelectric-dark.svg"><img src="assets/vehicles/cards/magicelectric-light.svg" width="25%" alt="MagicElectric: Autonomous surface vehicle"></picture>
 
-<br clear="left">
+### Projects
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cards/farol2-dark.svg"><a href="https://github.com/dsor-isr/farol2"><img src="assets/projects/cards/farol2-light.svg" width="33.33%" alt="FAROL 2"></a></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cards/polar-dark.svg"><a href="https://github.com/dsor-isr/polar"><img src="assets/projects/cards/polar-light.svg" width="33.33%" alt="POLAR"></a></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cards/farol-isaac-dark.svg"><a href="https://github.com/dsor-isr/Farol-Isaac"><img src="assets/projects/cards/farol-isaac-light.svg" width="33.33%" alt="Farol-Isaac"></a></picture>
+<!-- cards:end -->
 
 ### People
 
