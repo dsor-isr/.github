@@ -38,14 +38,14 @@ THEMES = {  # GitHub's own colours
 # Vehicles: icons are (file, x, top) in card units; x=None centres the icon.
 # Surface craft sit with their hull at the waterline, the rest are below it.
 VEHICLES = [
-    ("medusa", "Medusa", "Autonomous underwater vehicles", 1.0, [
+    ("medusa", "Medusa", "Autonomous surface/underwater test-bed", 1.0, [
         ("medusa-red", 10, 124),      # diving, just under the surface
         ("medusa-black", 78, 103),    # at the surface
         ("medusa-yellow", 146, 146),  # diving deeper
     ]),
-    ("bluerov", "BlueROV2", "Fully actuated underwater vehicle", 1.55, [("bluerov", None, 126)]),
-    ("delfim", "DELFIM", "Autonomous catamaran", 2.0, [("delfim", None, 56)]),
-    ("magicelectric", "MagicElectric", "Autonomous surface vehicle", 2.0, [("magicelectric", None, 57)]),
+    ("bluerov", "BlueROV2", "Semi-autonomous underwater observation", 1.55, [("bluerov", None, 126)]),
+    ("delfim", "DELFIM", "Autonomous coastal survey", 2.0, [("delfim", None, 56)]),
+    ("magicelectric", "Magic Electric", "Autonomous oceanic survey", 2.0, [("magicelectric", None, 57)]),
 ]
 
 # Projects: repo, name, description, logo (light theme, dark theme), tile colour
@@ -83,9 +83,10 @@ def text_width(s, size, bold=False):
 
 
 def wrap(s, size, width):
+    """Break s into lines at most width wide, at spaces or after a slash."""
     lines, cur = [], ""
-    for word in s.split():
-        t = f"{cur} {word}".strip()
+    for sep, word in re.findall(r"(\s*)([^\s/]+/?)", s):
+        t = cur + (" " if sep and cur else "") + word
         if cur and text_width(t, size) > width:
             lines.append(cur)
             cur = word
